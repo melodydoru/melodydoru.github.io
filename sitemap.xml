@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://melodydoru.github.io/</loc></url>
-<url><loc>https://melodydoru.github.io/notes/etl-vs-elt.html</loc></url>
-<url><loc>https://melodydoru.github.io/notes/first-lakehouse.html</loc></url>
-<url><loc>https://melodydoru.github.io/notes/vp-dashboard.html</loc></url>
+<url><loc>https://melodydoru.github.io/etl-vs-elt.html</loc></url>
+<url><loc>https://melodydoru.github.io/first-lakehouse.html</loc></url>
+<url><loc>https://melodydoru.github.io/vp-dashboard.html</loc></url>
 </urlset>

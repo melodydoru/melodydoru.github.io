@@ -34,7 +34,7 @@ code{background:var(--soft);padding:1px 6px;border-radius:4px;font-size:15px;ove
 </style>
 </head>
 <body>
-<header class="bar"><div class="in"><a href="../index.html">← Melody Doru</a><a href="../index.html#notes">All notes</a></div></header>
+<header class="bar"><div class="in"><a href="index.html">← Melody Doru</a><a href="index.html#notes">All notes</a></div></header>
 <article>
 <h1>What I learned building my first lakehouse</h1>
 <p class="meta">December 2026 · 5 min read</p>
@@ -52,14 +52,14 @@ code{background:var(--soft);padding:1px 6px;border-radius:4px;font-size:15px;ove
 <p>The collision data is full of codes. Weekday is <code>1</code> to <code>7</code>, but it can also be <code>U</code> for unknown or <code>X</code> when a province does not provide that field. Other fields use <code>QQ</code> for "other". Treating those as real values would have quietly skewed every chart, so I decoded everything with the data dictionary before analysing anything.</p>
 <h2>3. Counts can mislead, rates tell the truth</h2>
 <p>Raw collision counts mostly tell you where most people are. Joining the population estimates let me calculate collisions per 100,000 people, which is what made the age pattern clear: risk jumps for drivers aged 15 to 19. Collisions also peak on weekday afternoons.</p>
-<figure style="margin:20px 0"><img src="../img/lakehouse-heatmap.jpg" alt="Heatmap of collisions by weekday and hour" width="1400" height="733" style="width:100%;height:auto;border-radius:10px;border:1px solid var(--line)"><figcaption style="font-size:14px;color:var(--mute);margin-top:6px">Collisions by weekday and hour from my Gold layer: the darkest cells are weekday afternoons, peaking around 4 pm on Fridays.</figcaption></figure>
+<figure style="margin:20px 0"><img src="lakehouse-heatmap.jpg" alt="Heatmap of collisions by weekday and hour" width="1400" height="733" style="width:100%;height:auto;border-radius:10px;border:1px solid var(--line)"><figcaption style="font-size:14px;color:var(--mute);margin-top:6px">Collisions by weekday and hour from my Gold layer: the darkest cells are weekday afternoons, peaking around 4 pm on Fridays.</figcaption></figure>
 <h2>4. Label anything that isn't real</h2>
 <p>I added a weather dataset to explore conditions, but it was AI-generated and illustrative, not observed data. I labelled it clearly in the project and the dashboard, because a nice-looking chart built on made-up numbers is worse than no chart.</p>
 <h2>5. Use AI, but understand every line</h2>
 <p>PySpark felt different from the pandas I learned, so I used AI to help with syntax. The rule I kept was simple: I checked every step, compared row counts between layers, and made sure I could explain what each cell does. The good news is that a lot of it maps straight across from pandas, like <code>filter</code>, <code>groupBy</code> and <code>join</code>.</p>
 <div class="box"><p><b>Biggest takeaway:</b> a pipeline is only as trustworthy as its checks. The layers, the decoding and the rates all exist so that the final number on the dashboard is one you can defend.</p></div>
 
-<p class="end">Written by Melody Doru, a data analyst in Vancouver, BC. <a href="../index.html#projects">See my projects</a> or <a href="https://www.linkedin.com/in/melody-doru/">connect on LinkedIn</a>.</p>
+<p class="end">Written by Melody Doru, a data analyst in Vancouver, BC. <a href="index.html#projects">See my projects</a> or <a href="https://www.linkedin.com/in/melody-doru/">connect on LinkedIn</a>.</p>
 </article>
 </body>
 </html>

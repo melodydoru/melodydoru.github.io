@@ -8,8 +8,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' text-anchor='middle' fill='%23c6f135'%3EMD%3C/text%3E%3C/svg%3E">
 <link rel="artifact-thumbnail" href="og.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Melody Doru · Data Analytics &amp; Engineering">
-<meta property="og:description" content="I turn raw data into pipelines and dashboards people actually act on. Power BI, SQL, Python, Databricks.">
+<meta property="og:title" content="Melody Doru · Data Analyst &amp; Analytics Engineer">
+<meta property="og:description" content="I build the pipeline and the dashboard, so the numbers in the meeting are ones I can defend. Power BI, SQL, Python, Databricks.">
 <meta property="og:url" content="https://melodydoru.github.io/">
 <meta property="og:image" content="https://melodydoru.github.io/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -17,22 +17,21 @@
 <script data-goatcounter="https://YOURCODE.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 -->
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE work: a data analyst's site that reads like one of her own reports
-   IDEA a Power BI report: dark header bar, page tabs, KPI cards, visuals on a grey canvas
-   PICTURE the KPI row plus a projects-by-tools matrix, the way a report opens on its scorecard
-   COLOUR canvas grey, white cards, ink #1f2933, blue #0f172a lead, orange #4d7c0f for what matters; night #0a1020
-   TYPE Inter throughout, weights do the work
-   LAYOUT header bar, tabs, KPI row of four, then two-column visuals; phone stacks cards */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1020);--card:light-dark(#ffffff,#121c30);--ink:light-dark(#1f2933,#e7ecf2);--mute:light-dark(#5b6573,#9aa6b4);--line:light-dark(#e2e8f0,#2a3650);--bar:light-dark(#0f172a,#0a1020);--blue:light-dark(#0f172a,#fafafa);--org:light-dark(#4d7c0f,#d9f76b);--soft:light-dark(#f1f5f9,#162033);--teal:light-dark(#0f766e,#4fd1c5);--navy:light-dark(#1e293b,#a5b8ff);--orgv:light-dark(#4d7c0f,#d9f76b)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1020);--card:light-dark(#ffffff,#121c30);--ink:light-dark(#1f2933,#e7ecf2);--mute:light-dark(#5b6573,#9aa6b4);--line:light-dark(#e2e8f0,#2a3650);--bar:light-dark(#0f172a,#0a1020);--blue:light-dark(#0f172a,#fafafa);--org:light-dark(#4d7c0f,#d9f76b);--soft:light-dark(#f1f5f9,#162033);--teal:light-dark(#0f766e,#4fd1c5);--navy:light-dark(#1e293b,#a5b8ff);--orgv:light-dark(#4d7c0f,#d9f76b);--link:light-dark(#0f172a,#d9f76b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{margin:0;letter-spacing:-.02em;line-height:1.1}
-a{color:var(--blue)}
+a{color:var(--link)}
 img{max-width:100%;display:block}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+[id]{scroll-margin-top:96px}
+@media(max-width:600px){[id]{scroll-margin-top:16px}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -90,6 +89,9 @@ a:hover .arr{transform:translateX(4px)}
 .p3 .row b{color:#1f2933;font-size:20px;display:block}
 @media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.stage{height:auto;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:start}.pc{position:static;width:auto!important;animation:none}.p1{transform:rotate(-2deg)}.p2{transform:rotate(2deg)}.p3{grid-column:1/-1;transform:none}}
 @media(max-width:600px){.tabs{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none;padding-right:28px;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}.tabs a{flex:none}.stage{height:auto;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}.p3{grid-column:auto}.pc{position:static;width:auto!important;transform:none;animation:none}}
+.shot{margin:0;background:#fff;border-radius:14px;padding:10px;box-shadow:0 30px 60px -20px rgba(8,20,60,.55)}
+.shot img{width:100%;height:auto;border-radius:8px}
+.shot figcaption{font-size:13px;font-weight:600;color:#5b6573;margin:8px 4px 2px}
 .proof{background:#1e293b;color:#fff}
 .proof .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding-block:28px}
 .proof div{border-left:3px solid #c6f135;padding-left:14px}
@@ -100,33 +102,26 @@ a:hover .arr{transform:translateX(4px)}
 <header class="bar">
 <div class="wrap">
 <a class="logo" href="#overview">Melody Doru</a><a href="#contact" data-panel class="mcta">Contact</a>
-<nav class="tabs" aria-label="Sections"><a class="on" href="#overview">Home</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#experience" data-panel>Experience</a><a href="#notes" data-panel>Notes</a><a href="#tools" data-panel>Tools</a><a href="#contact" data-panel class="cta">Contact</a></nav>
+<nav class="tabs" aria-label="Sections"><a class="on" href="#overview">Home</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#notes">Notes</a><a href="#contact" data-panel class="cta">Contact</a></nav>
 </div>
 </header>
 <section class="hero" id="overview">
 <div class="wrap">
 <div>
 <h1>Melody<br>Doru</h1>
-<p class="say">I turn raw data into <b>pipelines</b> and <b>dashboards</b> people actually act on.</p>
-<p class="meta">Data Analytics &amp; Engineering · Vancouver, BC · Power BI, SQL, Python, Databricks</p>
-<div class="cta"><a class="go" href="#projects">See my work<span class="arr" aria-hidden="true">→</span></a><a href="files/Melody_Doru_Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a><a href="https://www.linkedin.com/in/melody-doru/">LinkedIn</a><a href="https://github.com/melodydoru">GitHub</a></div>
+<p class="say">I build the <b>pipeline</b> and the <b>dashboard</b>, so the numbers in the meeting are ones I can defend.</p>
+<p class="meta">Data analyst &amp; analytics engineer · Vancouver, BC · Power BI, SQL, Python, Databricks</p>
+<div class="cta"><a class="go" href="#projects">See my work<span class="arr" aria-hidden="true">→</span></a><a href="Melody_Doru_Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a><a href="https://www.linkedin.com/in/melody-doru/">LinkedIn</a><a href="https://github.com/melodydoru">GitHub</a></div>
 </div>
-<div class="stage" aria-hidden="true">
-<div class="pc p1"><div class="h">Lakehouse · Databricks</div>
-<div class="lay"><span style="background:#e6c9a8">Bronze <small>471,046 raw rows</small></span><span style="background:#d9dee5">Silver <small>cleaned, decoded</small></span><span style="background:#f2cf5b">Gold <small>rates per 100K</small></span></div></div>
-<div class="pc p2"><div class="h">Power BI · DAX measures</div><div class="big">25+</div><span class="badge">7-page report</span></div>
-<div class="pc p3"><div class="h">Retail Performance · revenue vs last year</div>
-<svg viewBox="0 0 300 90" preserveAspectRatio="none"><polyline class="draw" pathLength="1" points="0,72 50,68 100,60 150,58 200,44 250,30 300,22" fill="none" stroke="#0f172a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><polyline points="0,82 50,81 100,80 150,79 200,78 250,77 300,76" fill="none" stroke="#9aa3ae" stroke-width="3" stroke-dasharray="6 6"/><circle class="pop" cx="300" cy="22" r="6" fill="#c6f135"/></svg>
-<div class="row"><div><b>+211%</b>revenue vs last year</div><div><b>66%</b>returns from one category</div></div><div class="sd">Adventure Works sample data</div></div>
-</div>
+<figure class="shot"><img src="lakehouse-dashboard.jpg" alt="My Databricks AI/BI collision safety dashboard, built on a Bronze–Silver–Gold lakehouse of Transport Canada collision data" width="1600" height="585"><figcaption>Road Safety Data Lakehouse · Databricks AI/BI dashboard</figcaption></figure>
 </div>
 </section>
 <section class="proof" aria-label="Key figures">
 <div class="wrap">
-<div><b>Best in class</b><span>Power BI dashboard</span></div>
-<div><b data-n="471046">471,046</b><span>records in my lakehouse</span></div>
-<div><b data-n="25" data-s="+">25+</b><span>DAX measures written</span></div>
-<div><b data-n="10" data-s="+ yrs">10+ yrs</b><span>in operations</span></div>
+<div><b>&lt; 1 week</b><span>form returns, down from up to a month</span></div>
+<div><b>~85%</b><span>program occupancy; I led most tours</span></div>
+<div><b>~80%</b><span>of toured families enrolled</span></div>
+<div><b data-n="10" data-s=" yrs">10 yrs</b><span>managing records &amp; teams</span></div>
 </div>
 </section>
 <main class="wrap">
@@ -196,46 +191,46 @@ main{padding-block:8px 48px}
 <section class="story">
 <div class="card">
 <h2>From clean records to clean data</h2>
-<p>I came to data from ten years of running operations in licensed childcare, where I digitized workflows for 100+ families and kept staffing, attendance and compliance records accurate. That job taught me that decisions are only as good as the data behind them.</p>
+<p>I came to data from ten years in licensed childcare. As Assistant Director I moved parent paperwork from paper to email, with follow-ups on anything outstanding, cutting return times from up to a month to under a week. I also kept staffing, attendance and compliance records accurate for 20+ staff. That job taught me that decisions are only as good as the data behind them.</p>
 <p>At BCIT I turned that instinct into SQL, Python, Power BI and Databricks. Today I build both ends of the pipeline: lakehouses that clean and model raw data, and dashboards that help people act on it.</p>
 <p>I'm looking for data analyst and data engineering roles where I can own data from the source all the way to the decision it supports.</p>
 </div>
 <div class="card path">
 <h2>My path</h2>
-<div class="step"><span class="dot">1</span><div><b>Operations, 2015–2025</b><span>Records, workflows and teams</span></div></div>
-<div class="step"><span class="dot">2</span><div><b>BCIT certificate, 2026</b><span>SQL, Python, Excel, data warehousing · 92% on the Power BI final</span></div></div>
+<div class="step"><span class="dot">1</span><div><b>Licensed childcare, 2015–2025</b><span>Educator, then Assistant Director: records, workflows, 20+ staff</span></div></div>
+<div class="step"><span class="dot">2</span><div><b>BCIT, 2026</b><span>Certificate in SQL and Python, plus courses in Power BI, Excel, Databricks and Python for data analysis</span></div></div>
 <div class="step"><span class="dot">3</span><div><b>Power BI and Databricks projects</b><span>Retail dashboard and capstone lakehouse</span></div></div>
-<div class="step"><span class="dot">4</span><div><b>Next: Fabric, SQL Server, Azure</b><span>Starting January</span></div></div>
+<div class="step"><span class="dot">4</span><div><b>Next: Fabric, SQL Server, Azure</b><span>Starting January 2027</span></div></div>
 </div>
 </section>
 
 <h2 class="sec" id="projects">Projects</h2>
 <article class="card case">
 <div>
-<span class="tag">Named best project in class</span>
-<h3>Retail Performance Dashboard</h3>
-<div class="sub">Power BI · DAX · Power Query · Data modelling · Adventure Works sample data</div>
-<p>A 7-page interactive report for a VP of Sales, designed with the Guided Analytics Framework: an Overview scorecard, five focused pages, a product drill-through and a transactions page that checks every number.</p>
-<div class="res"><div><b>25+</b><span>DAX measures</span></div><div><b>7</b><span>report pages</span></div><div><b>66%</b><span>of returns from the top-margin category</span></div></div>
-<a class="more" href="https://github.com/melodydoru/powerbi-retail-performance-dashboard">View on GitHub<span class="arr" aria-hidden="true">→</span></a>
+<span class="tag">Capstone · real Transport Canada data</span>
+<h3>Road Safety Data Lakehouse</h3>
+<div class="sub">Databricks · PySpark · SQL · Delta Lake · Unity Catalog</div>
+<p>A Bronze–Silver–Gold lakehouse built with an ELT pipeline from Transport Canada's National Collision Database and Statistics Canada population estimates, ending in an AI/BI dashboard. Rates per 100K people, not raw counts, so regions and age groups compare fairly.</p>
+<div class="res"><div><b>15–19</b><span>the age group where risk jumps</span></div><div><b>4 pm</b><span>Friday peak for collisions</span></div><div><b>185.8K</b><span>collisions analysed</span></div></div>
+<a class="more" href="https://github.com/melodydoru/databricks-collisions-medallion-lakehouse">View on GitHub<span class="arr" aria-hidden="true">→</span></a>
 </div>
 <div>
-<figure class="vid"><video id="pbiv" src="img/pbi-walkthrough.mp4" poster="img/pbi-poster.jpg" autoplay muted loop playsinline preload="metadata" width="1280" height="724" aria-label="25-second walkthrough of the Power BI report: Overview, Inventory, a year slicer and a drill-through to Product Detail"></video><figcaption>Live walkthrough: Overview → Inventory → slicer → drill-through to Product Detail</figcaption></figure>
-<button type="button" class="more-shots" data-g="pbi" data-i="0"><span class="mt"><img loading="lazy" src="img/overview.jpg" alt="" width="931" height="526"><img loading="lazy" src="img/productivity.jpg" alt="" width="944" height="533"><img loading="lazy" src="img/product-detail.jpg" alt="" width="1160" height="653"></span><span class="ml">View 3 more screenshots<span class="arr" aria-hidden="true">→</span></span></button>
+<button type="button" class="zoom" data-g="lake" data-i="0" aria-label="Enlarge heatmap"><img loading="lazy" src="lakehouse-heatmap.jpg" alt="Heatmap of collisions by weekday and hour, peaking on weekday afternoons around 4 pm" width="1400" height="733"></button>
+<button type="button" class="more-shots" data-g="lake" data-i="1"><span class="mt"><img loading="lazy" src="lakehouse-architecture.jpg" alt="" width="1500" height="757"><img loading="lazy" src="lakehouse-dashboard.jpg" alt="" width="1600" height="585"></span><span class="ml">View 2 more: architecture and full dashboard<span class="arr" aria-hidden="true">→</span></span></button>
 </div>
 </article>
 <article class="card case">
 <div>
-<span class="tag">Capstone · noted among the strongest in class</span>
-<h3>Road Safety Data Lakehouse</h3>
-<div class="sub">Databricks · PySpark · SQL · Delta Lake · Unity Catalog</div>
-<p>A Bronze–Silver–Gold lakehouse built with an ELT pipeline from Transport Canada's National Collision Database and Statistics Canada population estimates, ending in an AI/BI dashboard. The weather dataset is clearly labelled as AI-generated and illustrative.</p>
-<div class="res"><div><b>471,046</b><span>raw records loaded</span></div><div><b>185.8K</b><span>collisions analysed</span></div><div><b>15–19</b><span>the age group where risk jumps</span></div></div>
-<a class="more" href="https://github.com/melodydoru/databricks-collisions-medallion-lakehouse">View on GitHub<span class="arr" aria-hidden="true">→</span></a>
+<span class="tag">Named best project in class</span>
+<h3>Retail Performance Dashboard</h3>
+<div class="sub">Power BI · DAX · Power Query · Data modelling · Adventure Works sample data</div>
+<p>A 7-page interactive report built around a VP of Sales' four questions: are we hitting order targets, where does profit come from, what comes back, and who are our best customers? Designed with the Guided Analytics Framework, with a transactions page that checks every number.</p>
+<div class="res"><div><b>66%</b><span>of returns from Accessories, the highest-margin category</span></div><div><b>1 of 6</b><span>months hit the order target</span></div><div><b>1.8×</b><span>priority vs standard customer spend</span></div></div>
+<a class="more" href="https://github.com/melodydoru/powerbi-retail-performance-dashboard">View on GitHub<span class="arr" aria-hidden="true">→</span></a>
 </div>
 <div>
-<button type="button" class="zoom" data-g="lake" data-i="0" aria-label="Enlarge heatmap"><img loading="lazy" src="img/lakehouse-heatmap.jpg" alt="Heatmap of collisions by weekday and hour, peaking on weekday afternoons around 4 pm" width="1400" height="733"></button>
-<button type="button" class="more-shots" data-g="lake" data-i="1"><span class="mt"><img loading="lazy" src="img/lakehouse-architecture.jpg" alt="" width="1500" height="757"><img loading="lazy" src="img/lakehouse-dashboard.jpg" alt="" width="1600" height="585"></span><span class="ml">View 2 more: architecture and full dashboard<span class="arr" aria-hidden="true">→</span></span></button>
+<figure class="vid"><video id="pbiv" src="pbi-walkthrough.mp4" poster="pbi-poster.jpg" autoplay muted loop playsinline preload="metadata" width="1280" height="724" aria-label="25-second walkthrough of the Power BI report: Overview, Inventory, a year slicer and a drill-through to Product Detail"></video><figcaption>Live walkthrough: Overview → Inventory → slicer → drill-through to Product Detail</figcaption></figure>
+<button type="button" class="more-shots" data-g="pbi" data-i="0"><span class="mt"><img loading="lazy" src="overview.jpg" alt="" width="931" height="526"><img loading="lazy" src="productivity.jpg" alt="" width="944" height="533"><img loading="lazy" src="product-detail.jpg" alt="" width="1160" height="653"></span><span class="ml">View 3 more screenshots<span class="arr" aria-hidden="true">→</span></span></button>
 </div>
 </article>
 <article class="card case">
@@ -250,8 +245,8 @@ main{padding-block:8px 48px}
 <a class="more" href="https://github.com/melodydoru/northwind-sales-analysis">View on GitHub<span class="arr" aria-hidden="true">→</span></a>
 </div>
 <div>
-<button type="button" class="zoom" data-g="nw" data-i="0" aria-label="Enlarge Northwind dashboard"><img loading="lazy" src="img/northwind-top.jpg" alt="Northwind Sales Performance Dashboard in Excel: KPI cards for $1,265,793 net sales, 830 orders, 93% on-time shipping and 6.5% discount rate, with a monthly sales trend and top ten customers" width="1824" height="1185"></button>
-<button type="button" class="more-shots" data-g="nw" data-i="1"><span class="mt"><img loading="lazy" src="img/northwind-full.jpg" alt="" width="748" height="1063"></span><span class="ml">View the full dashboard<span class="arr" aria-hidden="true">→</span></span></button>
+<button type="button" class="zoom" data-g="nw" data-i="0" aria-label="Enlarge Northwind dashboard"><img loading="lazy" src="northwind-top.jpg" alt="Northwind Sales Performance Dashboard in Excel: KPI cards for $1,265,793 net sales, 830 orders, 93% on-time shipping and 6.5% discount rate, with a monthly sales trend and top ten customers" width="1824" height="1185"></button>
+<button type="button" class="more-shots" data-g="nw" data-i="1"><span class="mt"><img loading="lazy" src="northwind-full.jpg" alt="" width="748" height="1063"></span><span class="ml">View the full dashboard<span class="arr" aria-hidden="true">→</span></span></button>
 </div>
 </article>
 
@@ -314,7 +309,7 @@ dialog.panel::backdrop{background:rgba(10,16,32,.55)}
 @media(max-width:480px){.row{grid-template-columns:minmax(0,1fr);gap:2px}}
 </style>
 <h2 class="sec" id="skills">Skills</h2>
-<section class="skl">
+<section class="skl" aria-label="Skills">
 <div class="card"><h2>Analytics &amp; BI</h2><p>Power BI, DAX, Power Query, Power Pivot, Advanced Excel, PivotTables, report design</p></div>
 <div class="card"><h2>Data engineering</h2><p>Databricks, PySpark, Delta Lake, medallion architecture, ELT/ETL, data warehousing</p></div>
 <div class="card"><h2>Languages &amp; databases</h2><p>SQL, Python, pandas, NumPy, SSMS, relational database design</p></div>
@@ -347,46 +342,39 @@ dialog.panel::backdrop{background:rgba(10,16,32,.55)}
 .ct .btn.o{background:transparent;color:#fff}
 footer{text-align:center;font-size:14px;color:var(--mute);padding:24px 16px}
 </style>
+<h2 class="sec" id="experience">Experience &amp; education</h2>
+<section class="xp">
+<div class="card"><h2>Experience</h2>
+<div class="row"><span class="w">2022 – 2025</span><div><b>Assistant Director</b><span class="s">Moved parent paperwork from paper to email with follow-ups, cutting returns from up to a month to under a week. Ran enrollment and led most tours: about 4 in 5 families signed up, helping keep programs around 85% full. Coordinated 20+ staff.</span></div></div>
+<div class="row"><span class="w">2015 – 2022</span><div><b>Early Childhood Educator</b><span class="s">Planned the monthly curriculum, kept accurate attendance and classroom records, and handled daily parent communication.</span></div></div>
+</div>
+<div class="card"><h2>Education</h2>
+<div class="row"><span class="w">Apr 2026</span><div><b>Applied Computer Information Systems Associate Certificate, BCIT</b><span class="s">SQL, Python</span></div></div>
+<div class="row"><span class="w">2026</span><div><b>Data courses, BCIT</b><span class="s">Advanced Excel, Applied Power BI Development, Data Warehouses with Big Data (Databricks), Python for Data Analysis</span></div></div>
+<div class="row"><span class="w">Sep 2026</span><div><b>Databricks Academy</b><span class="s">Get Started with Databricks for Data Engineering</span></div></div>
+</div>
+</section>
+<h2 class="sec" id="notes">Notes</h2>
+<section class="notes">
+<a class="card note" href="etl-vs-elt.html"><span class="rt">4 min read</span><h3>ETL vs ELT in plain English</h3><p>The same three letters in a different order, explained with my Excel and Databricks projects.</p><span class="rd">Read<span class="arr" aria-hidden="true">→</span></span></a>
+<a class="card note" href="first-lakehouse.html"><span class="rt">5 min read</span><h3>What I learned building my first lakehouse</h3><p>Medallion layers, decoding messy codes, and why rates beat counts.</p><span class="rd">Read<span class="arr" aria-hidden="true">→</span></span></a>
+<a class="card note" href="vp-dashboard.html"><span class="rt">4 min read</span><h3>Designing a dashboard for a VP of Sales</h3><p>How starting with a stakeholder's questions shaped my Power BI report.</p><span class="rd">Read<span class="arr" aria-hidden="true">→</span></span></a>
+</section>
 </main>
 <dialog id="lb" aria-label="Screenshot gallery"><div class="in">
 <div class="top"><span id="lbn"></span><button type="button" id="lbx" aria-label="Close gallery">✕</button></div>
 <div class="stage2"><button type="button" class="nav" id="lbp" aria-label="Previous screenshot">←</button><div class="fr"><img id="lbi" alt=""></div><button type="button" class="nav" id="lbf" aria-label="Next screenshot">→</button></div>
 <p class="cap" id="lbc"></p></div></dialog>
-<dialog class="panel" id="experience" aria-labelledby="experience-t"><div class="ph"><h2 id="experience-t">Experience &amp; education</h2><button type="button" class="px" aria-label="Close">✕</button></div><div class="pb">
-<section class="xp">
-<div class="card"><h2>Experience</h2>
-<div class="row"><span class="w">2022 – 2025</span><div><b>Assistant Director</b><span class="s">Records for 100+ families digitized, turnaround cut by 80%; coordinated 20+ staff.</span></div></div>
-<div class="row"><span class="w">2015 – 2022</span><div><b>Early Childhood Educator</b><span class="s">Accurate attendance and classroom records; daily coordination with colleagues.</span></div></div>
-</div>
-<div class="card"><h2>Education</h2>
-<div class="row"><span class="w">Apr 2026</span><div><b>Applied Computer Information Systems Associate Certificate, BCIT</b><span class="s">SQL, Python, Advanced Excel, Data Warehouses with Big Data, Applied Power BI Development</span></div></div>
-<div class="row"><span class="w">Sep 2026</span><div><b>Databricks Academy</b><span class="s">Get Started with Databricks for Data Engineering</span></div></div>
-</div>
-</section>
-</div></dialog>
-<dialog class="panel" id="notes" aria-labelledby="notes-t"><div class="ph"><h2 id="notes-t">Notes</h2><button type="button" class="px" aria-label="Close">✕</button></div><div class="pb">
-<section class="notes">
-<a class="card note" href="notes/etl-vs-elt.html"><span class="rt">4 min read</span><h3>ETL vs ELT in plain English</h3><p>The same three letters in a different order, explained with my Excel and Databricks projects.</p><span class="rd">Read<span class="arr" aria-hidden="true">→</span></span></a>
-<a class="card note" href="notes/first-lakehouse.html"><span class="rt">5 min read</span><h3>What I learned building my first lakehouse</h3><p>Medallion layers, decoding messy codes, and why rates beat counts.</p><span class="rd">Read<span class="arr" aria-hidden="true">→</span></span></a>
-<a class="card note" href="notes/vp-dashboard.html"><span class="rt">4 min read</span><h3>Designing a dashboard for a VP of Sales</h3><p>How starting with a stakeholder's questions shaped my best-in-class Power BI report.</p><span class="rd">Read<span class="arr" aria-hidden="true">→</span></span></a>
-</section>
-</div></dialog>
-<dialog class="panel" id="tools" aria-labelledby="tools-t"><div class="ph"><h2 id="tools-t">Tools used, by project</h2><button type="button" class="px" aria-label="Close">✕</button></div><div class="pb">
-<div class="card" style="margin-bottom:12px"><div class="scroll"><table><thead><tr><th>Tool</th><th>Power BI</th><th>Lakehouse</th><th>Northwind</th></tr></thead><tbody></tbody></table></div></div>
-</div></dialog>
 <dialog class="panel" id="contact" aria-labelledby="contact-t"><div class="ph"><h2 id="contact-t">Contact</h2><button type="button" class="px" aria-label="Close">✕</button></div><div class="pb">
 <section class="ct">
 <div><h2>Let's talk data</h2><p>Open to data analyst, BI and junior data engineering roles in Greater Vancouver, on-site, hybrid or remote.</p><p class="mail"><a id="em" href="#contact">melodydoru [at] gmail [dot] com</a><button type="button" id="cp" class="cpy">Copy email</button><span id="cpm" class="cpm" role="status" aria-live="polite"></span></p></div>
-<div class="btns" style="margin:0"><a class="btn" href="https://www.linkedin.com/in/melody-doru/">Message me on LinkedIn</a><a class="btn o" href="files/Melody_Doru_Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a><a class="btn o" href="https://github.com/melodydoru">GitHub</a></div>
+<div class="btns" style="margin:0"><a class="btn" href="https://www.linkedin.com/in/melody-doru/">Message me on LinkedIn</a><a class="btn o" href="Melody_Doru_Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a><a class="btn o" href="https://github.com/melodydoru">GitHub</a></div>
 </section>
 </div></dialog>
-<footer class="foot2"><div class="wrap"><span class="fl"><a id="em2" href="#contact">melodydoru [at] gmail [dot] com</a><a href="https://www.linkedin.com/in/melody-doru/">LinkedIn</a><a href="files/Melody_Doru_Resume.pdf" target="_blank" rel="noopener">Résumé</a><a href="https://github.com/melodydoru">GitHub</a></span><span class="fc">© 2026 Melody Doru · Vancouver, BC</span></div></footer>
+<footer class="foot2"><div class="wrap"><span class="fl"><a id="em2" href="#contact">melodydoru [at] gmail [dot] com</a><a href="https://www.linkedin.com/in/melody-doru/">LinkedIn</a><a href="Melody_Doru_Resume.pdf" target="_blank" rel="noopener">Résumé</a><a href="https://github.com/melodydoru">GitHub</a></span><span class="fc">© 2026 Melody Doru · Vancouver, BC</span></div></footer>
 
 <script>
 {
-const tools=[['Power BI / DAX',1,0,0],['Power Query',1,0,1],['Data modelling',1,1,1],['SQL',0,1,0],['PySpark',0,1,0],['Databricks / Delta Lake',0,1,0],['Excel / Power Pivot',0,0,1]];
-const tb=document.querySelector('tbody');
-tb.innerHTML=tools.map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(v=>`<td>${v?'<span class="y" aria-label="yes">✓</span>':'<span class="n" aria-label="no">–</span>'}</td>`).join('')}</tr>`).join('');
 const tabs=[...document.querySelectorAll('.tabs a')];
 const ids=tabs.map(a=>a.getAttribute('href').slice(1));
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){tabs.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));}});},{rootMargin:'-40% 0px -55% 0px'});
@@ -401,8 +389,8 @@ if(em){em.textContent=addr;em.href='mailto:'+addr;}
 const em2=document.getElementById('em2');if(em2){em2.textContent=addr;em2.href='mailto:'+addr;}
 if(cp){cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(addr);cpm.textContent='Copied!';}catch(e){cpm.textContent='Select the address above to copy it';}setTimeout(()=>{cpm.textContent='';},2500);});}
 
-const G={pbi:[['img/overview.jpg','Overview scorecard: five sections, each with KPIs vs last year and a Zoom button'],['img/productivity.jpg','Productivity page: monthly orders vs target, with only March on target'],['img/product-detail.jpg','Product Detail drill-through: sales and returns for one product']],
-lake:[['img/lakehouse-heatmap.jpg','Collisions by weekday and hour: the peak is weekday afternoons, around 4 pm on Fridays'],['img/lakehouse-architecture.jpg','Architecture: raw CSVs flow through Bronze, Silver and Gold Delta tables in Unity Catalog to the dashboard'],['img/lakehouse-dashboard.jpg','Collision safety dashboard in Databricks AI/BI']],nw:[['img/northwind-top.jpg','Northwind dashboard: KPI cards, monthly net sales trend and top ten customers'],['img/northwind-full.jpg','Full Northwind dashboard: categories, shipping performance, employees, shippers and an inventory alert']]};
+const G={pbi:[['overview.jpg','Overview scorecard: five sections, each with KPIs vs last year and a Zoom button'],['productivity.jpg','Productivity page: monthly orders vs target, with only March on target'],['product-detail.jpg','Product Detail drill-through: sales and returns for one product']],
+lake:[['lakehouse-heatmap.jpg','Collisions by weekday and hour: the peak is weekday afternoons, around 4 pm on Fridays'],['lakehouse-architecture.jpg','Architecture: raw CSVs flow through Bronze, Silver and Gold Delta tables in Unity Catalog to the dashboard'],['lakehouse-dashboard.jpg','Collision safety dashboard in Databricks AI/BI']],nw:[['northwind-top.jpg','Northwind dashboard: KPI cards, monthly net sales trend and top ten customers'],['northwind-full.jpg','Full Northwind dashboard: categories, shipping performance, employees, shippers and an inventory alert']]};
 const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbc=document.getElementById('lbc'),lbn=document.getElementById('lbn');
 let cg='pbi',ci=0,sx=null;
 const show=()=>{const it=G[cg][ci];lbi.src=it[0];lbi.alt=it[1];lbc.textContent=it[1];lbn.textContent=(ci+1)+' of '+G[cg].length+(innerWidth<600&&G[cg].length>1?' · swipe for more':'');};
