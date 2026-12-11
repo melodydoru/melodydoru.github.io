@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Melody Doru</title>
+<meta name="description" content="Melody Doru, data analyst and data engineer in Vancouver, BC. Power BI, SQL, Python and Databricks projects.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' text-anchor='middle' fill='%23c6f135'%3EMD%3C/text%3E%3C/svg%3E">
+<link rel="artifact-thumbnail" href="og.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Melody Doru · Data Analytics &amp; Engineering">
+<meta property="og:description" content="I turn raw data into pipelines and dashboards people actually act on. Power BI, SQL, Python, Databricks.">
+<meta property="og:url" content="https://melodydoru.github.io/">
+<meta property="og:image" content="https://melodydoru.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Visitor stats (optional): sign up free at goatcounter.com, then replace YOURCODE below and remove the comment marks.
+<script data-goatcounter="https://YOURCODE.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+-->
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a data analyst's site that reads like one of her own reports
+   IDEA a Power BI report: dark header bar, page tabs, KPI cards, visuals on a grey canvas
+   PICTURE the KPI row plus a projects-by-tools matrix, the way a report opens on its scorecard
+   COLOUR canvas grey, white cards, ink #1f2933, blue #0f172a lead, orange #4d7c0f for what matters; night #0a1020
+   TYPE Inter throughout, weights do the work
+   LAYOUT header bar, tabs, KPI row of four, then two-column visuals; phone stacks cards */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1020);--card:light-dark(#ffffff,#121c30);--ink:light-dark(#1f2933,#e7ecf2);--mute:light-dark(#5b6573,#9aa6b4);--line:light-dark(#e2e8f0,#2a3650);--bar:light-dark(#0f172a,#0a1020);--blue:light-dark(#0f172a,#fafafa);--org:light-dark(#4d7c0f,#d9f76b);--soft:light-dark(#f1f5f9,#162033);--teal:light-dark(#0f766e,#4fd1c5);--navy:light-dark(#1e293b,#a5b8ff);--orgv:light-dark(#4d7c0f,#d9f76b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;letter-spacing:-.02em;line-height:1.1}
+a{color:var(--blue)}
+img{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#projects">Skip to projects</a>
+
+<style>
+.skip{position:absolute;left:12px;top:-60px;z-index:10;background:#c6f135;color:#0f172a;font-weight:700;padding:10px 16px;border-radius:8px}
+.skip:focus{top:12px}
+.bar{position:sticky;top:0;z-index:5;background:#0f172a;color:#fff;transition:box-shadow .2s}
+.bar .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding-block:14px}
+.bar .logo{font-weight:800;font-size:20px;color:#fff;text-decoration:none;letter-spacing:-.02em}
+.tabs{display:flex;flex-wrap:wrap;gap:4px 22px}
+.tabs a{color:#fff;opacity:.8;font-weight:600;font-size:15px;text-decoration:none;padding:8px 0;border-bottom:3px solid transparent;min-height:40px;display:inline-flex;align-items:center}
+.tabs a:hover{opacity:1}
+.tabs a.on{opacity:1;border-bottom-color:#c6f135;background:none;color:#fff}
+.tabs a:focus-visible,.hero a:focus-visible{outline:3px solid #c6f135;outline-offset:3px}
+@media(max-width:600px){.bar{position:static}}
+.hero{background:#0f172a;color:#fff;overflow:hidden;position:relative}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center;padding-block:clamp(40px,6vw,96px) clamp(56px,7vw,110px)}
+.hero h1{font-size:clamp(56px,8.5vw,112px);font-weight:800;line-height:.92;letter-spacing:-.045em}
+.hero .say{font-size:clamp(20px,2.2vw,26px);line-height:1.35;margin:22px 0 0;max-width:30ch;color:#e2e8f0}
+.hero .say b{color:#c6f135;background:none}
+.hero .meta{margin:18px 0 0;font-size:15px;color:#cbd5e1}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.hero .cta a{display:inline-flex;align-items:center;min-height:50px;padding:0 19px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid #fff;color:#fff}
+@media(max-width:1100px) and (min-width:861px){.hero .cta a{padding:0 12px;font-size:14px}.hero .cta{gap:8px}}
+.hero .cta a.go{background:#c6f135;border-color:#c6f135;color:#1f2933}
+.stage{position:relative;height:clamp(480px,42vw,540px)}
+.pc{position:absolute;background:#fff;color:#1f2933;border-radius:14px;box-shadow:0 30px 60px -20px rgba(8,20,60,.55);padding:18px 20px}
+.pc .h{font-size:13px;font-weight:700;color:#5b6573}
+.p1{left:0;top:10%;width:54%;z-index:1;transform:rotate(-5deg);animation:fl 7s ease-in-out infinite}
+.p2{right:0;top:0;width:42%;z-index:1;transform:rotate(4deg);animation:fl 8s ease-in-out -2s infinite}
+.p3{left:18%;bottom:0;width:64%;transform:rotate(-1deg);animation:fl 9s ease-in-out -4s infinite;z-index:2}
+@keyframes fl{50%{translate:0 -10px}}
+.draw{stroke-dasharray:1;stroke-dashoffset:0;animation:drawl 1.3s ease-out .4s both}
+@keyframes drawl{from{stroke-dashoffset:1}}
+.pop{animation:popin .4s ease-out 1.6s both;transform-origin:center;transform-box:fill-box}
+@keyframes popin{from{opacity:0;transform:scale(.2)}}
+.hero .cta a{transition:background .2s,color .2s,transform .2s}
+.hero .cta a:hover{transform:translateY(-2px)}
+.hero .cta a.go:hover{background:#b3dc22;border-color:#b3dc22}
+.hero .cta a:not(.go):hover{background:#fff;color:#0f172a}
+.arr{display:inline-block;margin-left:6px;transition:transform .2s}
+a:hover .arr{transform:translateX(4px)}
+
+.lay{display:flex;flex-direction:column;gap:7px;margin-top:10px}
+.lay span{border-radius:8px;padding:8px 12px;font-weight:700;font-size:14px;display:flex;justify-content:space-between;gap:8px}
+.lay small{font-weight:500;opacity:.8}
+.p2 .big{font-size:clamp(34px,3.6vw,46px);font-weight:800;letter-spacing:-.03em;color:#0f172a;line-height:1;margin-top:6px}
+.p2 .badge{display:inline-block;margin-top:10px;background:#c6f135;color:#1f2933;font-weight:800;font-size:13px;padding:4px 12px;border-radius:999px}
+.p3 svg{width:100%;height:clamp(70px,9vw,110px);display:block;margin-top:8px}
+.p3 .row{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:#5b6573;margin-top:6px}
+.p3 .sd{font-size:11px;color:#5b6573;margin-top:8px;letter-spacing:.02em}
+.p3 .row b{color:#1f2933;font-size:20px;display:block}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.stage{height:auto;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:start}.pc{position:static;width:auto!important;animation:none}.p1{transform:rotate(-2deg)}.p2{transform:rotate(2deg)}.p3{grid-column:1/-1;transform:none}}
+@media(max-width:600px){.tabs{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none;padding-right:28px;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}.tabs a{flex:none}.stage{height:auto;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}.p3{grid-column:auto}.pc{position:static;width:auto!important;transform:none;animation:none}}
+.proof{background:#1e293b;color:#fff}
+.proof .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding-block:28px}
+.proof div{border-left:3px solid #c6f135;padding-left:14px}
+.proof b{display:block;white-space:nowrap;font-size:clamp(26px,3vw,40px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.proof span{font-size:14px;color:#cbd5e1}
+@media(max-width:760px){.proof .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header class="bar">
+<div class="wrap">
+<a class="logo" href="#overview">Melody Doru</a><a href="#contact" data-panel class="mcta">Contact</a>
+<nav class="tabs" aria-label="Sections"><a class="on" href="#overview">Home</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#experience" data-panel>Experience</a><a href="#notes" data-panel>Notes</a><a href="#tools" data-panel>Tools</a><a href="#contact" data-panel class="cta">Contact</a></nav>
+</div>
+</header>
+<section class="hero" id="overview">
+<div class="wrap">
+<div>
+<h1>Melody<br>Doru</h1>
+<p class="say">I turn raw data into <b>pipelines</b> and <b>dashboards</b> people actually act on.</p>
+<p class="meta">Data Analytics &amp; Engineering · Vancouver, BC · Power BI, SQL, Python, Databricks</p>
+<div class="cta"><a class="go" href="#projects">See my work<span class="arr" aria-hidden="true">→</span></a><a href="files/Melody_Doru_Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a><a href="https://www.linkedin.com/in/melody-doru/">LinkedIn</a><a href="https://github.com/melodydoru">GitHub</a></div>
+</div>
+<div class="stage" aria-hidden="true">
+<div class="pc p1"><div class="h">Lakehouse · Databricks</div>
+<div class="lay"><span style="background:#e6c9a8">Bronze <small>471,046 raw rows</small></span><span style="background:#d9dee5">Silver <small>cleaned, decoded</small></span><span style="background:#f2cf5b">Gold <small>rates per 100K</small></span></div></div>
+<div class="pc p2"><div class="h">Power BI · DAX measures</div><div class="big">25+</div><span class="badge">7-page report</span></div>
+<div class="pc p3"><div class="h">Retail Performance · revenue vs last year</div>
+<svg viewBox="0 0 300 90" preserveAspectRatio="none"><polyline class="draw" pathLength="1" points="0,72 50,68 100,60 150,58 200,44 250,30 300,22" fill="none" stroke="#0f172a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><polyline points="0,82 50,81 100,80 150,79 200,78 250,77 300,76" fill="none" stroke="#9aa3ae" stroke-width="3" stroke-dasharray="6 6"/><circle class="pop" cx="300" cy="22" r="6" fill="#c6f135"/></svg>
+<div class="row"><div><b>+211%</b>revenue vs last year</div><div><b>66%</b>returns from one category</div></div><div class="sd">Adventure Works sample data</div></div>
+</div>
+</div>
+</section>
+<section class="proof" aria-label="Key figures">
+<div class="wrap">
+<div><b>Best in class</b><span>Power BI dashboard</span></div>
+<div><b data-n="471046">471,046</b><span>records in my lakehouse</span></div>
+<div><b data-n="25" data-s="+">25+</b><span>DAX measures written</span></div>
+<div><b data-n="10" data-s="+ yrs">10+ yrs</b><span>in operations</span></div>
+</div>
+</section>
+<main class="wrap">
+<style>
+main{padding-block:8px 48px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;box-shadow:0 1px 2px rgba(16,34,58,.05)}
+.card h2{font-size:15px;font-weight:600;margin-bottom:10px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--card)}
+.sec{font-size:clamp(26px,3vw,34px);font-weight:800;letter-spacing:-.03em;margin:44px 0 14px}
+
+.story{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px}
+.story p{margin:0 0 12px;max-width:66ch}
+.story p:last-child{margin-bottom:0}
+.path{background:var(--soft)}
+.path .step{display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:12px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
+.path .step:first-of-type{border-top:0}
+.path .dot{width:2.4em;height:2.4em;border-radius:50%;display:grid;place-items:center;font-weight:700;color:var(--card);background:var(--blue)}
+.path .step:last-child .dot{background:#c6f135;color:#0f172a}
+.path b{display:block}
+.path span{font-size:15px;color:var(--mute)}
+.case{transition:transform .25s,box-shadow .25s;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px 28px;margin-bottom:16px}
+.case .tag{display:inline-block;font-size:13px;font-weight:700;color:#1f2933;background:#c6f135;padding:4px 12px;border-radius:999px}
+.case h3{font-size:24px;margin:4px 0 8px}
+.case p{margin:0 0 12px;max-width:62ch}
+.case .sub{color:var(--mute);font-size:14px;margin-bottom:10px}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:4px 0 14px}
+.res div{background:var(--soft);border-radius:6px;padding:10px 12px}
+.res b{display:block;font-size:clamp(22px,2.6vw,30px);font-weight:700;color:var(--blue);line-height:1.1}
+.res span{font-size:13px;color:var(--mute)}
+.case a.more{font-weight:600;display:inline-flex;align-items:center;min-height:44px}
+.case img{width:100%;height:auto;border-radius:4px;border:1px solid var(--line)}
+.vid{margin:0}.vid video{width:100%;height:auto;display:block;border-radius:4px;border:1px solid var(--line);background:#000}.vid figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+.zoom{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.zoom img{width:100%;height:auto}
+.more-shots{display:flex;align-items:center;gap:14px;width:100%;margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink);font:inherit;font-weight:600;cursor:pointer;text-align:left;transition:border-color .2s}
+.more-shots:hover{border-color:var(--ink)}
+.more-shots:hover .arr{transform:translateX(4px)}
+.more-shots:focus-visible,.zoom:focus-visible{outline:3px solid var(--org);outline-offset:3px}
+.mt{display:flex;flex:none}
+.mt img{width:64px;height:40px;object-fit:cover;border-radius:4px;border:2px solid var(--card);margin-left:-18px}
+.mt img:first-child{margin-left:0}
+.ml{min-width:0}
+#lb{border:0;padding:0;margin:0;width:100vw;height:100vh;max-width:none;max-height:none;background:rgba(10,16,32,.94);color:#fff}
+#lb::backdrop{background:rgba(10,16,32,.94)}
+#lb .in{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px;padding:14px max(3vw,12px)}
+#lb .top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:#cbd5e1}
+#lb .stage2{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;min-height:0}
+#lb img{max-width:100%;max-height:100%;margin:auto;object-fit:contain;border-radius:6px;touch-action:pan-y}
+#lb .fr{min-height:0;height:100%;display:flex}
+#lb button{font:inherit;font-weight:700;color:#fff;background:rgba(255,255,255,.12);border:0;border-radius:999px;min-width:48px;min-height:48px;cursor:pointer;font-size:20px}
+#lb button:hover{background:#c6f135;color:#0f172a}
+#lb button:focus-visible{outline:3px solid #c6f135;outline-offset:2px}
+#lb .cap{text-align:center;font-size:15px;color:#e2e8f0;max-width:80ch;margin:0 auto}
+@media(max-width:600px){#lb .stage2{grid-template-columns:minmax(0,1fr)}#lb .nav{display:none}}
+.case .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:10px}
+.layers{display:flex;flex-direction:column;gap:8px}
+.layers div{display:grid;grid-template-columns:7em minmax(0,1fr);gap:12px;align-items:center}
+.layers .lv{border-radius:6px;padding:8px 10px;font-weight:700;text-align:center;color:#1f2933}
+.layers .nt{font-size:15px;color:var(--mute)}
+.flow{text-align:center;color:var(--mute);font-size:13px;line-height:1}
+.case:hover{transform:translateY(-4px);box-shadow:0 18px 40px -18px rgba(15,23,42,.35)}
+@media(max-width:860px){.story,.case{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.res{grid-template-columns:minmax(0,1fr)}}
+</style>
+<h2 class="sec" id="about">About</h2>
+<section class="story">
+<div class="card">
+<h2>From clean records to clean data</h2>
+<p>I came to data from ten years of running operations in licensed childcare, where I digitized workflows for 100+ families and kept staffing, attendance and compliance records accurate. That job taught me that decisions are only as good as the data behind them.</p>
+<p>At BCIT I turned that instinct into SQL, Python, Power BI and Databricks. Today I build both ends of the pipeline: lakehouses that clean and model raw data, and dashboards that help people act on it.</p>
+<p>I'm looking for data analyst and data engineering roles where I can own data from the source all the way to the decision it supports.</p>
+</div>
+<div class="card path">
+<h2>My path</h2>
+<div class="step"><span class="dot">1</span><div><b>Operations, 2015–2025</b><span>Records, workflows and teams</span></div></div>
+<div class="step"><span class="dot">2</span><div><b>BCIT certificate, 2026</b><span>SQL, Python, Excel, data warehousing · 92% on the Power BI final</span></div></div>
+<div class="step"><span class="dot">3</span><div><b>Power BI and Databricks projects</b><span>Retail dashboard and capstone lakehouse</span></div></div>
+<div class="step"><span class="dot">4</span><div><b>Next: Fabric, SQL Server, Azure</b><span>Starting January</span></div></div>
+</div>
+</section>
+
+<h2 class="sec" id="projects">Projects</h2>
+<article class="card case">
+<div>
+<span class="tag">Named best project in class</span>
+<h3>Retail Performance Dashboard</h3>
+<div class="sub">Power BI · DAX · Power Query · Data modelling · Adventure Works sample data</div>
+<p>A 7-page interactive report for a VP of Sales, designed with the Guided Analytics Framework: an Overview scorecard, five focused pages, a product drill-through and a transactions page that checks every number.</p>
+<div class="res"><div><b>25+</b><span>DAX measures</span></div><div><b>7</b><span>report pages</span></div><div><b>66%</b><span>of returns from the top-margin category</span></div></div>
+<a class="more" href="https://github.com/melodydoru/powerbi-retail-performance-dashboard">View on GitHub<span class="arr" aria-hidden="true">→</span></a>
+</div>
+<div>
+<figure class="vid"><video id="pbiv" src="img/pbi-walkthrough.mp4" poster="img/pbi-poster.jpg" autoplay muted loop playsinline preload="metadata" width="1280" height="724" aria-label="25-second walkthrough of the Power BI report: Overview, Inventory, a year slicer and a drill-through to Product Detail"></video><figcaption>Live walkthrough: Overview → Inventory → slicer → drill-through to Product Detail</figcaption></figure>
+<button type="button" class="more-shots" data-g="pbi" data-i="0"><span class="mt"><img loading="lazy" src="img/overview.jpg" alt="" width="931" height="526"><img loading="lazy" src="img/productivity.jpg" alt="" width="944" height="533"><img loading="lazy" src="img/product-detail.jpg" alt="" width="1160" height="653"></span><span class="ml">View 3 more screenshots<span class="arr" aria-hidden="true">→</span></span></button>
+</div>
+</article>
+<article class="card case">
+<div>
+<span class="tag">Capstone · noted among the strongest in class</span>
+<h3>Road Safety Data Lakehouse</h3>
+<div class="sub">Databricks · PySpark · SQL · Delta Lake · Unity Catalog</div>
+<p>A Bronze–Silver–Gold lakehouse built with an ELT pipeline from Transport Canada's National Collision Database and Statistics Canada population estimates, ending in an AI/BI dashboard. The weather dataset is clearly labelled as AI-generated and illustrative.</p>
+<div class="res"><div><b>471,046</b><span>raw records loaded</span></div><div><b>185.8K</b><span>collisions analysed</span></div><div><b>15–19</b><span>the age group where risk jumps</span></div></div>
+<a class="more" href="https://github.com/melodydoru/databricks-collisions-medallion-lakehouse">View on GitHub<span class="arr" aria-hidden="true">→</span></a>
+</div>
+<div>
+<button type="button" class="zoom" data-g="lake" data-i="0" aria-label="Enlarge heatmap"><img loading="lazy" src="img/lakehouse-heatmap.jpg" alt="Heatmap of collisions by weekday and hour, peaking on weekday afternoons around 4 pm" width="1400" height="733"></button>
+<button type="button" class="more-shots" data-g="lake" data-i="1"><span class="mt"><img loading="lazy" src="img/lakehouse-architecture.jpg" alt="" width="1500" height="757"><img loading="lazy" src="img/lakehouse-dashboard.jpg" alt="" width="1600" height="585"></span><span class="ml">View 2 more: architecture and full dashboard<span class="arr" aria-hidden="true">→</span></span></button>
+</div>
+</article>
+<article class="card case">
+<div>
+<span class="tag">Excel analysis</span>
+<h3>Northwind Sales Analysis</h3>
+<div class="sub">Excel · Power Query · Power Pivot · Data Model</div>
+<p>From eight messy CSVs to an interactive Excel KPI dashboard, with documented sources, transformation steps and refresh requirements.</p>
+<div class="res" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+<div><b>8</b><span>related datasets cleaned and joined</span></div><div><b>830</b><span>orders validated</span></div><div><b>2,155</b><span>order-detail records checked</span></div><div><b>7</b><span>relationships in the Data Model</span></div>
+</div>
+<a class="more" href="https://github.com/melodydoru/northwind-sales-analysis">View on GitHub<span class="arr" aria-hidden="true">→</span></a>
+</div>
+<div>
+<button type="button" class="zoom" data-g="nw" data-i="0" aria-label="Enlarge Northwind dashboard"><img loading="lazy" src="img/northwind-top.jpg" alt="Northwind Sales Performance Dashboard in Excel: KPI cards for $1,265,793 net sales, 830 orders, 93% on-time shipping and 6.5% discount rate, with a monthly sales trend and top ten customers" width="1824" height="1185"></button>
+<button type="button" class="more-shots" data-g="nw" data-i="1"><span class="mt"><img loading="lazy" src="img/northwind-full.jpg" alt="" width="748" height="1063"></span><span class="ml">View the full dashboard<span class="arr" aria-hidden="true">→</span></span></button>
+</div>
+</article>
+
+<style>
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{font-size:13px;color:var(--mute);font-weight:600}
+td .y{color:var(--blue);font-weight:700}
+td .n{color:var(--mute)}
+.fold{border-top:1px solid var(--line);margin-top:28px}
+.fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 4px;border-radius:8px}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary .sec{margin:0}
+.fold>summary:hover .sec{color:var(--org)}
+.fold>summary:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+.tog{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;color:var(--mute);flex:none}
+.chev{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--soft);color:var(--ink);font-size:20px;line-height:1;transition:transform .25s}
+.fold[open] .chev{transform:rotate(180deg)}
+.fold .hd,.fold[open] .sh{display:none}
+.fold[open] .hd{display:inline}
+.fold[open]>summary{padding-bottom:10px}
+.fold>section,.fold>.notes{margin-bottom:12px}
+.fold:last-of-type{border-bottom:1px solid var(--line)}
+dialog.panel{margin:0 0 0 auto;padding:0;border:0;width:min(760px,100vw);height:100vh;height:100dvh;max-width:100vw;max-height:none;background:var(--bg);color:var(--ink);box-shadow:-20px 0 60px rgba(0,0,0,.25)}
+dialog.panel[open]{animation:slidein .3s ease-out}
+@keyframes slidein{from{transform:translateX(100%)}}
+dialog.panel::backdrop{background:rgba(10,16,32,.55)}
+.panel .ph{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px clamp(16px,3vw,28px);background:#0f172a;color:#fff}
+.panel .ph h2{font-size:clamp(22px,2.6vw,28px);font-weight:800;letter-spacing:-.02em}
+.panel .px{font:inherit;font-size:20px;font-weight:700;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;cursor:pointer}
+.panel .px:hover{background:#c6f135;color:#0f172a}
+.panel .px:focus-visible{outline:3px solid #c6f135;outline-offset:2px}
+.panel .pb{padding:clamp(16px,3vw,28px)}
+.panel .xp{grid-template-columns:minmax(0,1fr)}
+.panel .notes{grid-template-columns:minmax(0,1fr)}
+.panel .ct{margin:0}
+.tabs a.cta{opacity:1;background:#c6f135;color:#0f172a;border:0;border-radius:999px;padding:0 16px;margin-left:4px}
+.tabs a.cta:hover{background:#fff}
+.mcta{display:none;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;background:#c6f135;color:#0f172a;font-weight:700;font-size:15px;text-decoration:none}
+.mcta:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(max-width:600px){.mcta{display:inline-flex}.tabs a.cta{display:none}.bar .logo{flex:1}}
+.foot2{border-top:1px solid var(--line);margin-top:40px}
+.foot2 .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 24px;padding-block:22px}
+.foot2 .fl{display:flex;flex-wrap:wrap;gap:6px 20px}
+.foot2 a{color:var(--ink);font-weight:600;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+.foot2 a:hover{color:#3f6212;text-decoration:underline;text-underline-offset:4px}
+.foot2 #em2{border-bottom:2px solid var(--org);min-height:auto}
+.foot2 .fc{font-size:14px;color:var(--mute)}
+.skl{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:16px}
+.skl p{margin:0;color:var(--mute);font-size:15px}
+.xp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.row{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.row .w{color:var(--mute);font-size:14px}
+.row b{display:block}
+.row span.s{font-size:15px;color:var(--mute)}
+@media(max-width:860px){.xp{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.row{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+<h2 class="sec" id="skills">Skills</h2>
+<section class="skl">
+<div class="card"><h2>Analytics &amp; BI</h2><p>Power BI, DAX, Power Query, Power Pivot, Advanced Excel, PivotTables, report design</p></div>
+<div class="card"><h2>Data engineering</h2><p>Databricks, PySpark, Delta Lake, medallion architecture, ELT/ETL, data warehousing</p></div>
+<div class="card"><h2>Languages &amp; databases</h2><p>SQL, Python, pandas, NumPy, SSMS, relational database design</p></div>
+<div class="card"><h2>Ways of working</h2><p>Data validation, documentation, stakeholder interviews, clear communication</p></div>
+</section>
+
+
+<style>
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.note{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--ink);transition:transform .25s,box-shadow .25s}
+.note:hover{transform:translateY(-4px);box-shadow:0 18px 40px -18px rgba(15,23,42,.35)}
+.note h3{font-size:20px;letter-spacing:-.02em;line-height:1.2}
+.note p{margin:0;color:var(--mute);font-size:15px}
+.note .rt{font-size:13px;font-weight:600;color:var(--org)}
+.note .rd{margin-top:auto;font-weight:600}
+@media(max-width:900px){.notes{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+.ct{margin-top:0;background:var(--bar);color:#fff;border-radius:8px;padding:28px;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
+.ct h2{font-size:26px;color:#fff}
+.ct p{margin:6px 0 0;color:#cbd5e1;max-width:60ch}
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:16px!important}
+.mail a{color:#fff;font-size:20px;font-weight:700;text-decoration:none;border-bottom:3px solid #c6f135;overflow-wrap:anywhere}
+.mail a:hover{color:#c6f135}
+.cpy{font:inherit;font-weight:700;font-size:14px;min-height:40px;padding:0 16px;border-radius:999px;border:2px solid #fff;background:transparent;color:#fff;cursor:pointer}
+.cpy:hover{background:#fff;color:#0f172a}
+.cpy:focus-visible{outline:3px solid #c6f135;outline-offset:3px}
+.cpm{font-size:14px;color:#d9f76b}
+.ct .btn{background:#fff;color:#1f2933;border-color:#fff}
+.ct .btn.o{background:transparent;color:#fff}
+footer{text-align:center;font-size:14px;color:var(--mute);padding:24px 16px}
+</style>
+</main>
+<dialog id="lb" aria-label="Screenshot gallery"><div class="in">
+<div class="top"><span id="lbn"></span><button type="button" id="lbx" aria-label="Close gallery">✕</button></div>
+<div class="stage2"><button type="button" class="nav" id="lbp" aria-label="Previous screenshot">←</button><div class="fr"><img id="lbi" alt=""></div><button type="button" class="nav" id="lbf" aria-label="Next screenshot">→</button></div>
+<p class="cap" id="lbc"></p></div></dialog>
+<dialog class="panel" id="experience" aria-labelledby="experience-t"><div class="ph"><h2 id="experience-t">Experience &amp; education</h2><button type="button" class="px" aria-label="Close">✕</button></div><div class="pb">
+<section class="xp">
+<div class="card"><h2>Experience</h2>
+<div class="row"><span class="w">2022 – 2025</span><div><b>Assistant Director</b><span class="s">Records for 100+ families digitized, turnaround cut by 80%; coordinated 20+ staff.</span></div></div>
+<div class="row"><span class="w">2015 – 2022</span><div><b>Early Childhood Educator</b><span class="s">Accurate attendance and classroom records; daily coordination with colleagues.</span></div></div>
+</div>
+<div class="card"><h2>Education</h2>
+<div class="row"><span class="w">Apr 2026</span><div><b>Applied Computer Information Systems Associate Certificate, BCIT</b><span class="s">SQL, Python, Advanced Excel, Data Warehouses with Big Data, Applied Power BI Development</span></div></div>
+<div class="row"><span class="w">Sep 2026</span><div><b>Databricks Academy</b><span class="s">Get Started with Databricks for Data Engineering</span></div></div>
+</div>
+</section>
+</div></dialog>
+<dialog class="panel" id="notes" aria-labelledby="notes-t"><div class="ph"><h2 id="notes-t">Notes</h2><button type="button" class="px" aria-label="Close">✕</button></div><div class="pb">
+<section class="notes">
+<a class="card note" href="notes/etl-vs-elt.html"><span class="rt">4 min read</span><h3>ETL vs ELT in plain English</h3><p>The same three letters in a different order, explained with my Excel and Databricks projects.</p><span class="rd">Read<span class="arr" aria-hidden="true">→</span></span></a>
+<a class="card note" href="notes/first-lakehouse.html"><span class="rt">5 min read</span><h3>What I learned building my first lakehouse</h3><p>Medallion layers, decoding messy codes, and why rates beat counts.</p><span class="rd">Read<span class="arr" aria-hidden="true">→</span></span></a>
+<a class="card note" href="notes/vp-dashboard.html"><span class="rt">4 min read</span><h3>Designing a dashboard for a VP of Sales</h3><p>How starting with a stakeholder's questions shaped my best-in-class Power BI report.</p><span class="rd">Read<span class="arr" aria-hidden="true">→</span></span></a>
+</section>
+</div></dialog>
+<dialog class="panel" id="tools" aria-labelledby="tools-t"><div class="ph"><h2 id="tools-t">Tools used, by project</h2><button type="button" class="px" aria-label="Close">✕</button></div><div class="pb">
+<div class="card" style="margin-bottom:12px"><div class="scroll"><table><thead><tr><th>Tool</th><th>Power BI</th><th>Lakehouse</th><th>Northwind</th></tr></thead><tbody></tbody></table></div></div>
+</div></dialog>
+<dialog class="panel" id="contact" aria-labelledby="contact-t"><div class="ph"><h2 id="contact-t">Contact</h2><button type="button" class="px" aria-label="Close">✕</button></div><div class="pb">
+<section class="ct">
+<div><h2>Let's talk data</h2><p>Open to data analyst, BI and junior data engineering roles in Greater Vancouver, on-site, hybrid or remote.</p><p class="mail"><a id="em" href="#contact">melodydoru [at] gmail [dot] com</a><button type="button" id="cp" class="cpy">Copy email</button><span id="cpm" class="cpm" role="status" aria-live="polite"></span></p></div>
+<div class="btns" style="margin:0"><a class="btn" href="https://www.linkedin.com/in/melody-doru/">Message me on LinkedIn</a><a class="btn o" href="files/Melody_Doru_Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a><a class="btn o" href="https://github.com/melodydoru">GitHub</a></div>
+</section>
+</div></dialog>
+<footer class="foot2"><div class="wrap"><span class="fl"><a id="em2" href="#contact">melodydoru [at] gmail [dot] com</a><a href="https://www.linkedin.com/in/melody-doru/">LinkedIn</a><a href="files/Melody_Doru_Resume.pdf" target="_blank" rel="noopener">Résumé</a><a href="https://github.com/melodydoru">GitHub</a></span><span class="fc">© 2026 Melody Doru · Vancouver, BC</span></div></footer>
+
+<script>
+{
+const tools=[['Power BI / DAX',1,0,0],['Power Query',1,0,1],['Data modelling',1,1,1],['SQL',0,1,0],['PySpark',0,1,0],['Databricks / Delta Lake',0,1,0],['Excel / Power Pivot',0,0,1]];
+const tb=document.querySelector('tbody');
+tb.innerHTML=tools.map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(v=>`<td>${v?'<span class="y" aria-label="yes">✓</span>':'<span class="n" aria-label="no">–</span>'}</td>`).join('')}</tr>`).join('');
+const tabs=[...document.querySelectorAll('.tabs a')];
+const ids=tabs.map(a=>a.getAttribute('href').slice(1));
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){tabs.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));}});},{rootMargin:'-40% 0px -55% 0px'});
+ids.forEach(id=>{const el=document.getElementById(id);el&&io.observe(el);});
+
+const pv=document.getElementById('pbiv');
+if(pv&&matchMedia('(prefers-reduced-motion: reduce)').matches){pv.removeAttribute('autoplay');pv.pause();pv.controls=true;}
+
+const em=document.getElementById('em'),cp=document.getElementById('cp'),cpm=document.getElementById('cpm');
+const addr=['melodydoru','gmail.com'].join('@');
+if(em){em.textContent=addr;em.href='mailto:'+addr;}
+const em2=document.getElementById('em2');if(em2){em2.textContent=addr;em2.href='mailto:'+addr;}
+if(cp){cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(addr);cpm.textContent='Copied!';}catch(e){cpm.textContent='Select the address above to copy it';}setTimeout(()=>{cpm.textContent='';},2500);});}
+
+const G={pbi:[['img/overview.jpg','Overview scorecard: five sections, each with KPIs vs last year and a Zoom button'],['img/productivity.jpg','Productivity page: monthly orders vs target, with only March on target'],['img/product-detail.jpg','Product Detail drill-through: sales and returns for one product']],
+lake:[['img/lakehouse-heatmap.jpg','Collisions by weekday and hour: the peak is weekday afternoons, around 4 pm on Fridays'],['img/lakehouse-architecture.jpg','Architecture: raw CSVs flow through Bronze, Silver and Gold Delta tables in Unity Catalog to the dashboard'],['img/lakehouse-dashboard.jpg','Collision safety dashboard in Databricks AI/BI']],nw:[['img/northwind-top.jpg','Northwind dashboard: KPI cards, monthly net sales trend and top ten customers'],['img/northwind-full.jpg','Full Northwind dashboard: categories, shipping performance, employees, shippers and an inventory alert']]};
+const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbc=document.getElementById('lbc'),lbn=document.getElementById('lbn');
+let cg='pbi',ci=0,sx=null;
+const show=()=>{const it=G[cg][ci];lbi.src=it[0];lbi.alt=it[1];lbc.textContent=it[1];lbn.textContent=(ci+1)+' of '+G[cg].length+(innerWidth<600&&G[cg].length>1?' · swipe for more':'');};
+let opener=null;
+lb.addEventListener('close',()=>{opener&&opener.focus();});
+const open=(g,i)=>{opener=document.activeElement;cg=g;ci=i;show();if(lb.showModal)lb.showModal();else lb.setAttribute('open','');};
+const move=d=>{ci=(ci+d+G[cg].length)%G[cg].length;show();};
+document.querySelectorAll('[data-g]').forEach(b=>b.addEventListener('click',()=>open(b.dataset.g,+b.dataset.i)));
+document.getElementById('lbx').addEventListener('click',()=>lb.close());
+document.getElementById('lbp').addEventListener('click',()=>move(-1));
+document.getElementById('lbf').addEventListener('click',()=>move(1));
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1);});
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('fr'))lb.close();});
+lbi.addEventListener('pointerdown',e=>{sx=e.clientX;});
+lbi.addEventListener('pointerup',e=>{if(sx!==null&&Math.abs(e.clientX-sx)>40)move(e.clientX<sx?1:-1);sx=null;});
+
+let pOpener=null;
+const openPanel=id=>{const d=document.getElementById(id);if(!d||d.tagName!=='DIALOG'||!d.classList.contains('panel'))return false;document.querySelectorAll('dialog.panel[open]').forEach(x=>x.close());pOpener=document.activeElement;d.showModal?d.showModal():d.setAttribute('open','');return true;};
+document.querySelectorAll('a[data-panel]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openPanel(a.getAttribute('href').slice(1));}));
+document.querySelectorAll('a[href="#contact"]:not([data-panel])').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openPanel('contact');}));
+document.querySelectorAll('dialog.panel').forEach(d=>{d.querySelector('.px').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close();});d.addEventListener('close',()=>{pOpener&&pOpener.focus&&pOpener.focus();});});
+if(location.hash.length>1)openPanel(location.hash.slice(1));
+addEventListener('hashchange',()=>{if(location.hash.length>1)openPanel(location.hash.slice(1));});
+const nums=[...document.querySelectorAll('.proof b[data-n]')];
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){
+ const cio=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);
+  const el=e.target,n=+el.dataset.n,s=el.dataset.s||'',t0=performance.now(),d=1100;
+  const step=now=>{const k=Math.min(1,(now-t0)/d),v=Math.round(n*(1-(1-k)**3));el.textContent=v.toLocaleString('en-US')+s;if(k<1)requestAnimationFrame(step);};
+  requestAnimationFrame(step);});},{threshold:.6});
+ nums.forEach(el=>cio.observe(el));}
+
+}
+</script>
+</body>
+</html>

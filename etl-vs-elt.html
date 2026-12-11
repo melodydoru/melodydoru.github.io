@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ETL vs ELT in plain English · Melody Doru</title>
+<meta name="description" content="The difference between ETL and ELT, explained with two of my own projects.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' text-anchor='middle' fill='%23c6f135'%3EMD%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE a calm, readable article from Melody's notes, in the same mono + orange brand as the main site */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1020);--ink:light-dark(#0f172a,#ececee);--mute:light-dark(#52525b,#a1a1aa);--line:light-dark(#e2e8f0,#2a3650);--soft:light-dark(#f1f5f9,#162033);--org:light-dark(#3f6212,#c6f135)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Inter,system-ui,sans-serif;overflow-x:clip}
+.bar{background:#0f172a;color:#fff}
+.bar .in{max-width:760px;margin:0 auto;padding:14px max(4vw,16px);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.bar a{color:#fff;font-weight:700;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+.bar a:hover{text-decoration:underline;text-underline-offset:4px}
+article{max-width:760px;margin:0 auto;padding:clamp(28px,5vw,64px) max(4vw,16px) 40px}
+h1{font-size:clamp(32px,5vw,46px);font-weight:800;letter-spacing:-.03em;line-height:1.08;margin:0}
+.meta{color:var(--mute);font-size:15px;margin:12px 0 28px}
+h2{font-size:24px;font-weight:800;letter-spacing:-.02em;margin:36px 0 8px;line-height:1.2}
+p,li{max-width:68ch}
+a{color:var(--org)}
+.box{background:var(--soft);border-radius:8px;padding:14px 18px;margin:22px 0}
+.box p{margin:0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute)}
+code{background:var(--soft);padding:1px 6px;border-radius:4px;font-size:15px;overflow-wrap:anywhere}
+.end{border-top:1px solid var(--line);margin-top:40px;padding-top:20px;color:var(--mute);font-size:15px}
+</style>
+</head>
+<body>
+<header class="bar"><div class="in"><a href="../index.html">← Melody Doru</a><a href="../index.html#notes">All notes</a></div></header>
+<article>
+<h1>ETL vs ELT in plain English</h1>
+<p class="meta">December 2026 · 4 min read</p>
+
+<p>ETL and ELT use the same three letters: <b>Extract</b>, <b>Transform</b> and <b>Load</b>. The only difference is the order, but that order changes where the work happens and what you can do later. I have used both, so here is how I explain it.</p>
+<div class="box"><p><b>ETL:</b> clean the data first, then store it. <b>ELT:</b> store the raw data first, then clean it inside the platform.</p></div>
+<h2>ETL: tidy before you put it away</h2>
+<p>In my Northwind sales analysis I worked in Excel. I extracted eight related CSV files, transformed them in Power Query (fixing types, removing problems, validating 830 orders and 2,155 order-detail records), and only then loaded the clean tables into the Excel Data Model.</p>
+<p>That is ETL. It works well when the data is small, the tool has limited storage, and you already know exactly what shape you need.</p>
+<h2>ELT: keep everything, clean it where it lives</h2>
+<p>In my Databricks capstone I did the opposite. I loaded 471,046 raw collision records into a Bronze layer exactly as they arrived. Then I transformed them inside Databricks: cleaned and decoded in Silver, aggregated in Gold.</p>
+<p>That is ELT. Because the raw data is kept, I could go back and change a cleaning rule without downloading anything again. Modern cloud platforms make this cheap, which is why ELT has become the usual approach for large data.</p>
+<h2>Side by side</h2>
+<div class="scroll"><table>
+<tr><th></th><th>ETL</th><th>ELT</th></tr>
+<tr><td>Order</td><td>Extract → Transform → Load</td><td>Extract → Load → Transform</td></tr>
+<tr><td>Where the cleaning happens</td><td>Before storage, in a separate tool</td><td>Inside the warehouse or lakehouse</td></tr>
+<tr><td>Raw data kept?</td><td>Usually not</td><td>Yes, in a raw layer</td></tr>
+<tr><td>Good for</td><td>Smaller data, fixed reports</td><td>Large data, changing questions</td></tr>
+<tr><td>My example</td><td>Excel + Power Query (Northwind)</td><td>Databricks Bronze → Silver → Gold</td></tr>
+</table></div>
+<h2>Which one should you use?</h2>
+<p>Neither is "better". If you are building a report on a few files, ETL in Power Query is simple and fast. If the data is large, comes from many sources, or the questions will change, ELT gives you room to grow, because nothing is thrown away.</p>
+
+<p class="end">Written by Melody Doru, a data analyst in Vancouver, BC. <a href="../index.html#projects">See my projects</a> or <a href="https://www.linkedin.com/in/melody-doru/">connect on LinkedIn</a>.</p>
+</article>
+</body>
+</html>

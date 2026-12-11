@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Designing a dashboard for a VP of Sales · Melody Doru</title>
+<meta name="description" content="How I designed a Power BI report around a stakeholder’s questions, and what the data showed.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' text-anchor='middle' fill='%23c6f135'%3EMD%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE a calm, readable article from Melody's notes, in the same mono + orange brand as the main site */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1020);--ink:light-dark(#0f172a,#ececee);--mute:light-dark(#52525b,#a1a1aa);--line:light-dark(#e2e8f0,#2a3650);--soft:light-dark(#f1f5f9,#162033);--org:light-dark(#3f6212,#c6f135)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Inter,system-ui,sans-serif;overflow-x:clip}
+.bar{background:#0f172a;color:#fff}
+.bar .in{max-width:760px;margin:0 auto;padding:14px max(4vw,16px);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.bar a{color:#fff;font-weight:700;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+.bar a:hover{text-decoration:underline;text-underline-offset:4px}
+article{max-width:760px;margin:0 auto;padding:clamp(28px,5vw,64px) max(4vw,16px) 40px}
+h1{font-size:clamp(32px,5vw,46px);font-weight:800;letter-spacing:-.03em;line-height:1.08;margin:0}
+.meta{color:var(--mute);font-size:15px;margin:12px 0 28px}
+h2{font-size:24px;font-weight:800;letter-spacing:-.02em;margin:36px 0 8px;line-height:1.2}
+p,li{max-width:68ch}
+a{color:var(--org)}
+.box{background:var(--soft);border-radius:8px;padding:14px 18px;margin:22px 0}
+.box p{margin:0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute)}
+code{background:var(--soft);padding:1px 6px;border-radius:4px;font-size:15px;overflow-wrap:anywhere}
+.end{border-top:1px solid var(--line);margin-top:40px;padding-top:20px;color:var(--mute);font-size:15px}
+</style>
+</head>
+<body>
+<header class="bar"><div class="in"><a href="../index.html">← Melody Doru</a><a href="../index.html#notes">All notes</a></div></header>
+<article>
+<h1>Designing a dashboard for a VP of Sales</h1>
+<p class="meta">December 2026 · 4 min read</p>
+
+<p>My Power BI dashboard for Applied Power BI Development at BCIT was named the best project in the class. The tools mattered, but the biggest difference was the order I did things in.</p>
+<h2>Start with questions, not charts</h2>
+<p>Before opening Power BI I ran a stakeholder interview with a VP of Sales persona and wrote down the questions they needed answered: Are we hitting our order targets? Where does the profit come from? What comes back? Who are our best customers? Every page in the report exists to answer one of them.</p>
+<h2>Wireframe first</h2>
+<p>I sketched every page before building anything, following the Guided Analytics Framework: an overview first, then a focused page per topic, then details on demand. Wireframes made the build faster, because I was never deciding layout and DAX at the same time.</p>
+<h2>Small design rules that add up</h2>
+<ul>
+<li>KPI cards show the value, the comparison to last year and a coloured ▲ or ▼, so the story is readable in a second.</li>
+<li>No pie charts. Bars are easier to compare.</li>
+<li>At most four slicers per page, as dropdowns.</li>
+<li>A Transactions page where every total can be checked against the raw rows.</li>
+</ul>
+<h2>What the data showed</h2>
+<p>The report surfaced things a summary table would hide. Revenue grew strongly year over year, but orders met their monthly target in only one of six months. Accessories had the highest profit margin, about 63%, yet caused about 66% of all returns. Priority customers spent around 1.8 times more than standard customers.</p>
+<div class="box"><p><b>Lesson:</b> a good dashboard is a conversation with one person's questions. Design for that person, and the charts almost choose themselves.</p></div>
+
+<p class="end">Written by Melody Doru, a data analyst in Vancouver, BC. <a href="../index.html#projects">See my projects</a> or <a href="https://www.linkedin.com/in/melody-doru/">connect on LinkedIn</a>.</p>
+</article>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What I learned building my first lakehouse · Melody Doru</title>
+<meta name="description" content="Lessons from building a Bronze, Silver and Gold lakehouse in Databricks with Canadian collision data.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' text-anchor='middle' fill='%23c6f135'%3EMD%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE a calm, readable article from Melody's notes, in the same mono + orange brand as the main site */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1020);--ink:light-dark(#0f172a,#ececee);--mute:light-dark(#52525b,#a1a1aa);--line:light-dark(#e2e8f0,#2a3650);--soft:light-dark(#f1f5f9,#162033);--org:light-dark(#3f6212,#c6f135)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Inter,system-ui,sans-serif;overflow-x:clip}
+.bar{background:#0f172a;color:#fff}
+.bar .in{max-width:760px;margin:0 auto;padding:14px max(4vw,16px);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.bar a{color:#fff;font-weight:700;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+.bar a:hover{text-decoration:underline;text-underline-offset:4px}
+article{max-width:760px;margin:0 auto;padding:clamp(28px,5vw,64px) max(4vw,16px) 40px}
+h1{font-size:clamp(32px,5vw,46px);font-weight:800;letter-spacing:-.03em;line-height:1.08;margin:0}
+.meta{color:var(--mute);font-size:15px;margin:12px 0 28px}
+h2{font-size:24px;font-weight:800;letter-spacing:-.02em;margin:36px 0 8px;line-height:1.2}
+p,li{max-width:68ch}
+a{color:var(--org)}
+.box{background:var(--soft);border-radius:8px;padding:14px 18px;margin:22px 0}
+.box p{margin:0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute)}
+code{background:var(--soft);padding:1px 6px;border-radius:4px;font-size:15px;overflow-wrap:anywhere}
+.end{border-top:1px solid var(--line);margin-top:40px;padding-top:20px;color:var(--mute);font-size:15px}
+</style>
+</head>
+<body>
+<header class="bar"><div class="in"><a href="../index.html">← Melody Doru</a><a href="../index.html#notes">All notes</a></div></header>
+<article>
+<h1>What I learned building my first lakehouse</h1>
+<p class="meta">December 2026 · 5 min read</p>
+
+<p>For my Data Warehouses with Big Data capstone at BCIT, I built a lakehouse in Databricks using Transport Canada's National Collision Database for 2019 and 2020, plus Statistics Canada population estimates. Here is what I learned along the way.</p>
+<h2>1. The medallion layers are a way of thinking</h2>
+<p>Bronze, Silver and Gold sounded like jargon at first. In practice they answer one question each:</p>
+<ul>
+<li><b>Bronze:</b> what did we receive? The raw files, loaded as-is: 471,046 collision records.</li>
+<li><b>Silver:</b> what does it actually mean? Cleaned, typed and decoded.</li>
+<li><b>Gold:</b> what do people need to know? Aggregated tables, ready for a dashboard.</li>
+</ul>
+<p>Keeping them separate meant I could fix a Silver rule without touching the raw data.</p>
+<h2>2. Most of the work is understanding the codes</h2>
+<p>The collision data is full of codes. Weekday is <code>1</code> to <code>7</code>, but it can also be <code>U</code> for unknown or <code>X</code> when a province does not provide that field. Other fields use <code>QQ</code> for "other". Treating those as real values would have quietly skewed every chart, so I decoded everything with the data dictionary before analysing anything.</p>
+<h2>3. Counts can mislead, rates tell the truth</h2>
+<p>Raw collision counts mostly tell you where most people are. Joining the population estimates let me calculate collisions per 100,000 people, which is what made the age pattern clear: risk jumps for drivers aged 15 to 19. Collisions also peak on weekday afternoons.</p>
+<figure style="margin:20px 0"><img src="../img/lakehouse-heatmap.jpg" alt="Heatmap of collisions by weekday and hour" width="1400" height="733" style="width:100%;height:auto;border-radius:10px;border:1px solid var(--line)"><figcaption style="font-size:14px;color:var(--mute);margin-top:6px">Collisions by weekday and hour from my Gold layer: the darkest cells are weekday afternoons, peaking around 4 pm on Fridays.</figcaption></figure>
+<h2>4. Label anything that isn't real</h2>
+<p>I added a weather dataset to explore conditions, but it was AI-generated and illustrative, not observed data. I labelled it clearly in the project and the dashboard, because a nice-looking chart built on made-up numbers is worse than no chart.</p>
+<h2>5. Use AI, but understand every line</h2>
+<p>PySpark felt different from the pandas I learned, so I used AI to help with syntax. The rule I kept was simple: I checked every step, compared row counts between layers, and made sure I could explain what each cell does. The good news is that a lot of it maps straight across from pandas, like <code>filter</code>, <code>groupBy</code> and <code>join</code>.</p>
+<div class="box"><p><b>Biggest takeaway:</b> a pipeline is only as trustworthy as its checks. The layers, the decoding and the rates all exist so that the final number on the dashboard is one you can defend.</p></div>
+
+<p class="end">Written by Melody Doru, a data analyst in Vancouver, BC. <a href="../index.html#projects">See my projects</a> or <a href="https://www.linkedin.com/in/melody-doru/">connect on LinkedIn</a>.</p>
+</article>
+</body>
+</html>
